@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="tg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#121A2E" />
+  <meta name="description" content="Даъватномаи тӯёнаи Бобурҷон ва Шодиёна — 15 декабри соли 2026, соати 18:00, Тарабхонаи «Ситора»" />
+  <meta property="og:title" content="Бобурҷон ва Шодиёна — Даъватномаи тӯёна" />
+  <meta property="og:description" content="15 декабри 2026 • Соати 18:00 • Тарабхонаи «Ситора». Ҳузури Шумо ба базми мо нуру файз мебахшад!" />
+  <meta property="og:image" content="assets/sitora-exterior.jpg" />
+  <title>Бобурҷон ва Шодиёна — Даъватномаи тӯёна</title>
+
+  <!-- Google Fonts with Extended Cyrillic (supports Tajik: ҷ, ҳ, қ, ӯ, ғ, ӣ) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+  <!-- Subtle Starlight Canvas -->
+  <canvas id="starlight-canvas" aria-hidden="true"></canvas>
+
+  <!-- Romantic Opening Envelope / Veil Gate -->
+  <div id="opening-gate" class="opening-gate" role="dialog" aria-modal="true" aria-label="Кушодани даъватномаи тӯёна">
+    <div class="gate-frame">
+      <div class="gate-corner gate-corner-tl" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-tr" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-bl" aria-hidden="true"></div>
+      <div class="gate-corner gate-corner-br" aria-hidden="true"></div>
+
+      <div class="gate-content">
+        <div class="gate-ornament" aria-hidden="true">
+          <svg viewBox="0 0 120 28" width="120" height="28" fill="none">
+            <path d="M4 14H46M74 14H116" stroke="currentColor" stroke-width="0.8" stroke-opacity="0.7" />
+            <path d="M60 2L63.5 10.5L72 14L63.5 17.5L60 26L56.5 17.5L48 14L56.5 10.5L60 2Z" stroke="currentColor" stroke-width="1" fill="currentColor" fill-opacity="0.22" />
+          </svg>
+        </div>
+
+        <p class="gate-eyebrow">Даъватномаи тӯёна</p>
+
+        <div class="gate-seal" aria-hidden="true">
+          <div class="gate-seal-inner">
+            <span>Б</span>
+            <span class="seal-amp">&amp;</span>
+            <span>Ш</span>
+          </div>
+        </div>
+
+        <h1 class="gate-names">
+          <span>Бобурҷон</span>
+          <span class="gate-and">ва</span>
+          <span>Шодиёна</span>
+        </h1>
+
+        <p class="gate-date">15 декабри соли 2026 &nbsp;•&nbsp; 18:00</p>
+        <p class="gate-venue">Тарабхонаи «Ситора»</p>
+
+        <button id="open-invitation-btn" class="btn-gold-shimmer" type="button">
+          <span>Кушодани даъватнома</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </button>
+
+        <p class="gate-hint">Барои тамошои даъватнома ва видео клик кунед</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Sound Control -->
+  <button id="floating-sound-btn" class="floating-sound-btn" type="button" aria-label="Фаъол ё хомӯш кардани садо" aria-pressed="false">
+    <span class="sound-waves" aria-hidden="true">
+      <i></i><i></i><i></i>
+    </span>
+    <span class="sound-label">Садо</span>
+  </button>
+
+  <!-- Main Invitation Flow -->
+  <main id="invitation-main">
+
+    <!-- 1. HERO SECTION (Full-bleed vertical cinema) -->
+    <section class="hero" id="hero">
+      <div class="hero-media">
+        <video
+          id="hero-video"
+          class="hero-video"
+          src="assets/sitora-hall.mp4"
+          poster="assets/sitora-exterior.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          preload="auto"
+        ></video>
+        <div class="hero-veil"></div>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-arch" aria-hidden="true"></div>
+
+        <div class="hero-top">
+          <span class="star-mark" aria-hidden="true">✦</span>
+          <p class="hero-eyebrow">Бо камоли эҳтиром ва меҳру муҳаббат</p>
+        </div>
+
+        <div class="hero-center">
+          <p class="hero-kicker">Ҷашни арӯсиву домодӣ</p>
+          <h2 class="hero-names">
+            <span class="name-line">Бобурҷон</span>
+            <span class="name-amp">&amp;</span>
+            <span class="name-line">Шодиёна</span>
+          </h2>
+          <div class="hero-divider" aria-hidden="true">
+            <span></span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">
+              <path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4L12 2z" />
+            </svg>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="hero-bottom">
+          <div class="hero-meta-card">
+            <div class="hero-meta-item">
+              <span class="meta-label">Сана</span>
+              <span class="meta-value">15 Декабр 2026</span>
+            </div>
+            <div class="hero-meta-sep" aria-hidden="true"></div>
+            <div class="hero-meta-item">
+              <span class="meta-label">Вақт</span>
+              <span class="meta-value">18:00 (шом)</span>
+            </div>
+          </div>
+
+          <p class="hero-venue-tag">Тарабхонаи «Ситора»</p>
+
+          <a href="#letter" class="scroll-cue" aria-label="Ба поён гузаштан">
+            <span>Тафсилоти ҷашн</span>
+            <span class="scroll-line" aria-hidden="true"></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. INVITATION LETTER -->
+    <section class="section section-ivory" id="letter">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-ornament" aria-hidden="true">
+            <svg viewBox="0 0 140 24" width="140" height="24" fill="none">
+              <path d="M2 12H54M86 12H138" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+              <path d="M70 2L72.8 9.2L80 12L72.8 14.8L70 22L67.2 14.8L60 12L67.2 9.2L70 2Z" fill="currentColor" />
+            </svg>
+          </div>
+          <p class="section-kicker">Даъватнома</p>
+          <h2 class="section-title">Меҳмонони азиз ва гиромӣ!</h2>
+        </div>
+
+        <div class="letter-card reveal">
+          <p class="letter-lead">
+            Бо дили пур аз шодӣ ва эҳтироми бепоён Шуморо ба ҷашни пуршукӯҳи арӯсиву домодии
+            <strong>Бобурҷон ва Шодиёна</strong> даъват менамоем.
+          </p>
+          <p class="letter-body">
+            Ҳузури мубораки Шумо дар ин шоми фаромӯшнашаванда ба базми мо нуру файз, гармии хонадон ва шодии дучанд мебахшад. Биёед ин рӯзи саодатро дар якҷоягӣ ҷашн гирем!
+          </p>
+
+          <blockquote class="romantic-quote">
+            <span class="quote-mark" aria-hidden="true">«</span>
+            <p>Ишқ оғози саодат ва ҳамдилист — биёед ин шоми зеборо бо ҳам тақсим намоем.</p>
+          </blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DATE, CALENDAR & LIVE COUNTDOWN -->
+    <section class="section section-cream" id="date">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-kicker">Рӯзи муборак</p>
+          <h2 class="section-title">Сана ва вақти баргузорӣ</h2>
+          <p class="section-subtitle">Сешанбе, 15 декабри соли 2026 • Соати 18:00</p>
+        </div>
+
+        <!-- December 2026 Calendar Card -->
+        <div class="calendar-card reveal" aria-label="Тақвими моҳи декабри соли 2026">
+          <div class="calendar-header">
+            <span class="calendar-month">Декабр</span>
+            <span class="calendar-year">2026</span>
+          </div>
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>Дш</span>
+            <span>Сш</span>
+            <span>Чш</span>
+            <span>Пш</span>
+            <span>Ҷм</span>
+            <span>Шб</span>
+            <span>Яш</span>
+          </div>
+          <div class="calendar-grid">
+            <!-- Dec 1, 2026 is Tuesday (Сш), so 1 leading empty slot -->
+            <span class="cal-empty"></span>
+            <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span>
+            <span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span>
+            <span>14</span>
+            <span class="cal-wedding-day" aria-label="15 декабр — Рӯзи тӯй">
+              <strong>15</strong>
+              <svg class="heart-ring" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                <path d="M24 41.5C24 41.5 7 31.2 7 18.6C7 12.6 11.7 8 17.4 8C20.9 8 22.9 9.8 24 11.7C25.1 9.8 27.1 8 30.6 8C36.3 8 41 12.6 41 18.6C41 31.2 24 41.5 24 41.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span>16</span><span>17</span><span>18</span><span>19</span><span>20</span>
+            <span>21</span><span>22</span><span>23</span><span>24</span><span>25</span><span>26</span><span>27</span>
+            <span>28</span><span>29</span><span>30</span><span>31</span>
+          </div>
+          <div class="calendar-footer">
+            <span>✦ Оғози базм: соати 18:00 бегоҳ</span>
+          </div>
+        </div>
+
+        <!-- Countdown -->
+        <div class="countdown-block reveal">
+          <p class="countdown-heading" id="countdown-heading">То оғози ҷашн боқӣ монд</p>
+          <div class="countdown-grid" id="countdown-grid" role="timer" aria-live="polite">
+            <div class="countdown-box">
+              <span class="cd-num" id="cd-days">00</span>
+              <span class="cd-unit">Рӯз</span>
+            </div>
+            <div class="countdown-box">
+              <span class="cd-num" id="cd-hours">00</span>
+              <span class="cd-unit">Соат</span>
+            </div>
+            <div class="countdown-box">
+              <span class="cd-num" id="cd-minutes">00</span>
+              <span class="cd-unit">Дақиқа</span>
+            </div>
+            <div class="countdown-box">
+              <span class="cd-num" id="cd-seconds">00</span>
+              <span class="cd-unit">Сония</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <button id="add-calendar-btn" class="btn-outline-gold" type="button">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2" />
+                <line x1="16" y1="2" x2="16" y2="6" />
+                <line x1="8" y1="2" x2="8" y2="6" />
+                <line x1="3" y1="10" x2="21" y2="10" />
+              </svg>
+              <span>Сабт дар тақвим</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. VENUE SHOWCASE (Midnight Starry Velvet — Exterior Photo + Vertical Hall Video) -->
+    <section class="section section-midnight" id="venue">
+      <div class="container container-wide">
+        <div class="reveal">
+          <div class="section-ornament section-ornament-gold" aria-hidden="true">
+            <svg viewBox="0 0 140 24" width="140" height="24" fill="none">
+              <path d="M2 12H54M86 12H138" stroke="currentColor" stroke-width="0.9" stroke-opacity="0.55" />
+              <path d="M70 2L72.8 9.2L80 12L72.8 14.8L70 22L67.2 14.8L60 12L67.2 9.2L70 2Z" fill="currentColor" />
+            </svg>
+          </div>
+          <p class="section-kicker section-kicker-gold">Макони баргузорӣ</p>
+          <h2 class="section-title section-title-light">Тарабхонаи «Ситора»</h2>
+          <p class="section-subtitle section-subtitle-light">
+            Шоми зебои арӯсиву домодӣ дар фазои бошукӯҳ ва дилнишини толори «Ситора»
+          </p>
+        </div>
+
+        <div class="venue-showcase-grid">
+          <!-- Vertical Romantic Video Tour Card -->
+          <div class="venue-video-card reveal">
+            <div class="video-shell">
+              <video
+                id="venue-video"
+                class="venue-video"
+                src="assets/sitora-hall.mp4"
+                poster="assets/sitora-exterior.jpg"
+                autoplay
+                muted
+                loop
+                playsinline
+                webkit-playsinline
+                preload="metadata"
+              ></video>
+
+              <div class="video-top-badge">
+                <span class="live-dot" aria-hidden="true"></span>
+                <span>Видеои толор</span>
+              </div>
+
+              <div class="video-controls-bar">
+                <button id="video-play-btn" class="vc-btn" type="button" aria-label="Пахш ё таваққуфи видео">
+                  <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true">
+                    <rect x="6" y="4" width="4" height="16" rx="1" />
+                    <rect x="14" y="4" width="4" height="16" rx="1" />
+                  </svg>
+                  <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true" hidden>
+                    <path d="M7 4.5v15l12.5-7.5L7 4.5z" />
+                  </svg>
+                </button>
+
+                <div class="vc-progress" id="video-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                  <div class="vc-progress-fill" id="video-progress-fill"></div>
+                </div>
+
+                <button id="video-mute-btn" class="vc-btn vc-sound-pill" type="button" aria-label="Садои видео">
+                  <svg class="icon-muted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <line x1="23" y1="9" x2="17" y2="15" />
+                    <line x1="17" y1="9" x2="23" y2="15" />
+                  </svg>
+                  <svg class="icon-unmuted" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+                    <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+                  </svg>
+                  <span id="video-mute-text">Бо садо</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="venue-card-caption">
+              <h3>Толори бошукӯҳи «Ситора»</h3>
+              <p>Намои дохилии толори тӯёна бо ороиши тиллоӣ ва рӯшноии булӯрӣ</p>
+            </div>
+          </div>
+
+          <!-- Exterior Photo & Details Card -->
+          <div class="venue-photo-column reveal">
+            <figure class="venue-photo-card">
+              <div class="venue-photo-wrap">
+                <img
+                  src="assets/sitora-exterior.jpg"
+                  alt="Намуди берунии Тарабхонаи Ситора дар вақти шом"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="venue-card-caption">
+                <h3>Намуди берунии тарабхона</h3>
+                <p>Тарабхонаи «Ситора» — шуморо дар шоми 15 декабр интизорем</p>
+              </figcaption>
+            </figure>
+
+            <div class="venue-info-pills">
+              <div class="info-pill">
+                <div class="info-pill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-pill-label">Макон</span>
+                  <strong class="info-pill-value">Тарабхонаи «Ситора»</strong>
+                </div>
+              </div>
+
+              <div class="info-pill">
+                <div class="info-pill-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="info-pill-label">Вақти оғоз</span>
+                  <strong class="info-pill-value">15 декабр • 18:00 бегоҳ</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. EVENING PROGRAM TIMELINE -->
+    <section class="section section-ivory" id="program">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-kicker">Ҷадвали базм</p>
+          <h2 class="section-title">Барномаи шом</h2>
+        </div>
+
+        <ol class="timeline reveal">
+          <li class="timeline-item">
+            <div class="timeline-time">18:00</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>Истиқболи меҳмонон</h3>
+              <p>Вохӯрии гарми дӯстону пайвандон ва аксбардории хотиравӣ</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-time">18:30</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>Вуруди арӯсу домод</h3>
+              <p>Лаҳзаи тантанавӣ ва зеботарини шоми Бобурҷон ва Шодиёна</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-time">19:00</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>Зиёфат ва табрикот</h3>
+              <p>Дастурхони идона, дуои хайр ва суханҳои меҳрубонона</p>
+            </div>
+          </li>
+
+          <li class="timeline-item">
+            <div class="timeline-time">20:30</div>
+            <div class="timeline-dot" aria-hidden="true"></div>
+            <div class="timeline-content">
+              <h3>Рақсу суруд ва шодмонӣ</h3>
+              <p>Мусиқии дилнавоз, рақс ва лаҳзаҳои фаромӯшнашаванда</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. RSVP & WISHES -->
+    <section class="section section-cream" id="rsvp">
+      <div class="container">
+        <div class="reveal">
+          <p class="section-kicker">Посухи Шумо барои мо муҳим аст</p>
+          <h2 class="section-title">Тасдиқи иштирок ва табрикот</h2>
+          <p class="section-subtitle">Лутфан ҳузури худро тасдиқ намоед ва таманниёти неки худро бинависед</p>
+        </div>
+
+        <form id="rsvp-form" class="rsvp-card reveal" novalidate>
+          <div class="form-group">
+            <label for="guest-name">Ному насаби Шумо</label>
+            <input
+              id="guest-name"
+              name="guestName"
+              type="text"
+              placeholder="Масалан: Фарҳод Каримов"
+              autocomplete="name"
+              required
+            />
+          </div>
+
+          <fieldset class="form-group">
+            <legend>Оё метавонед ширкат варзед?</legend>
+            <div class="attendance-options">
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="yes" checked />
+                <span>✦ Бо камоли майл меоям</span>
+              </label>
+              <label class="radio-pill">
+                <input type="radio" name="attendance" value="no" />
+                <span>Мутаассифона наметавонам</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group" id="guests-count-group">
+            <label for="guests-count">Шумораи меҳмонон</label>
+            <div class="stepper">
+              <button type="button" class="stepper-btn" id="stepper-dec" aria-label="Кам кардани шумора">−</button>
+              <input id="guests-count" name="guestsCount" type="number" min="1" max="10" value="1" readonly />
+              <button type="button" class="stepper-btn" id="stepper-inc" aria-label="Зиёд кардани шумора">+</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-wish">Таманниёти Шумо барои Бобурҷон ва Шодиёна</label>
+            <textarea
+              id="guest-wish"
+              name="guestWish"
+              rows="3"
+              placeholder="Хушбахтиву саодат ва умри дарози пурбаракат орзумандем..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn-gold-shimmer btn-full">
+            <span>Фиристодани посух</span>
+          </button>
+
+          <div id="rsvp-feedback" class="rsvp-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+
+        <!-- Submitted Wishes Wall -->
+        <div id="wishes-section" class="wishes-wall reveal" hidden>
+          <h3 class="wishes-heading">Табрикоти меҳмонон</h3>
+          <div id="wishes-list" class="wishes-list"></div>
+        </div>
+
+        <!-- Share Invitation -->
+        <div class="share-block reveal">
+          <button id="share-btn" class="btn-outline-gold" type="button">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span>Мубодилаи даъватнома</span>
+          </button>
+          <span id="share-toast" class="share-toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-monogram" aria-hidden="true">Б &amp; Ш</div>
+        <p class="footer-message">Интизори дидори мубораки Шумоем!</p>
+        <p class="footer-couple">Бо меҳру эҳтиром, <strong>Бобурҷон ва Шодиёна</strong></p>
+        <div class="footer-meta">15 • 12 • 2026 &nbsp;✦&nbsp; Тарабхонаи «Ситора»</div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
