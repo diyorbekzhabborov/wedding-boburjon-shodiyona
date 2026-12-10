@@ -11,16 +11,15 @@
 
   const openingGate = document.getElementById("opening-gate");
   const openBtn = document.getElementById("open-invitation-btn");
-  const floatingSoundBtn = document.getElementById("floating-sound-btn");
   const heroVideo = document.getElementById("hero-video");
   const venueVideo = document.getElementById("venue-video");
   const videoPlayBtn = document.getElementById("video-play-btn");
-  const videoMuteBtn = document.getElementById("video-mute-btn");
-  const videoMuteText = document.getElementById("video-mute-text");
   const videoProgressBar = document.getElementById("video-progress-bar");
   const videoProgressFill = document.getElementById("video-progress-fill");
 
-  let soundEnabled = false;
+  // Keep videos strictly muted (no background music)
+  if (heroVideo) heroVideo.muted = true;
+  if (venueVideo) venueVideo.muted = true;
 
   /* ------------------------------------------------------------------------
      1. Opening Romantic Veil Gate
@@ -29,12 +28,12 @@
     openingGate.classList.add("is-open");
     document.body.classList.remove("locked");
 
-    // Start videos cleanly after user interaction (iOS/Android friendly)
+    if (heroVideo) heroVideo.muted = true;
+    if (venueVideo) venueVideo.muted = true;
+
+    // Start silent videos cleanly after user interaction (iOS/Android friendly)
     safePlay(heroVideo);
     safePlay(venueVideo);
-
-    // Enable gentle ambient sound from the venue video on tap if browser allows
-    setSoundState(true);
   }
 
   function safePlay(videoEl) {
@@ -50,58 +49,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Unified Sound & Video Controls (prevents double audio playback)
+     2. Silent Video Playback Controls
      ------------------------------------------------------------------------ */
-  function setSoundState(enable) {
-    soundEnabled = Boolean(enable);
-
-    // Only venueVideo carries audio so heroVideo + venueVideo never echo!
-    if (heroVideo) {
-      heroVideo.muted = true;
-    }
-
-    if (venueVideo) {
-      venueVideo.muted = !soundEnabled;
-      if (soundEnabled) {
-        venueVideo.volume = 0.7;
-        safePlay(venueVideo);
-      }
-    }
-
-    // Update floating sound button
-    if (floatingSoundBtn) {
-      floatingSoundBtn.classList.toggle("is-playing", soundEnabled);
-      floatingSoundBtn.setAttribute("aria-pressed", String(soundEnabled));
-      const label = floatingSoundBtn.querySelector(".sound-label");
-      if (label) {
-        label.textContent = soundEnabled ? "Садо фаъол" : "Садо";
-      }
-    }
-
-    // Update venue video sound pill
-    if (videoMuteBtn) {
-      const iconMuted = videoMuteBtn.querySelector(".icon-muted");
-      const iconUnmuted = videoMuteBtn.querySelector(".icon-unmuted");
-      if (iconMuted) iconMuted.hidden = soundEnabled;
-      if (iconUnmuted) iconUnmuted.hidden = !soundEnabled;
-      if (videoMuteText) {
-        videoMuteText.textContent = soundEnabled ? "Бе садо" : "Бо садо";
-      }
-    }
-  }
-
-  if (floatingSoundBtn) {
-    floatingSoundBtn.addEventListener("click", () => {
-      setSoundState(!soundEnabled);
-    });
-  }
-
-  if (videoMuteBtn) {
-    videoMuteBtn.addEventListener("click", () => {
-      setSoundState(!soundEnabled);
-    });
-  }
-
   function syncPlayPauseIcon() {
     if (!videoPlayBtn || !venueVideo) return;
     const isPaused = venueVideo.paused;
